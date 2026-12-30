@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>双点突袭</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23101418'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='%23e2c27a'>双</text></svg>" />
+    <script type="module" crossorigin src="./assets/index-BJS-6Q5j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwAitSCl.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <div id="hud" class="hidden">
+      <div id="radar-wrap">
+        <canvas id="radar" width="168" height="168"></canvas>
+        <div id="radar-label">雷达</div>
+      </div>
+
+      <div id="topbar">
+        <div class="score-block guard">
+          <span class="team-name">守卫</span>
+          <span id="score-guard">0</span>
+        </div>
+        <div id="timer-block">
+          <div id="round-label">第 1 回合</div>
+          <div id="timer">1:55</div>
+          <div id="phase-label">准备阶段</div>
+        </div>
+        <div class="score-block raid">
+          <span id="score-raid">0</span>
+          <span class="team-name">突袭</span>
+        </div>
+      </div>
+
+      <div id="killfeed"></div>
+
+      <div id="crosshair" aria-hidden="true">
+        <span class="ch t"></span>
+        <span class="ch b"></span>
+        <span class="ch l"></span>
+        <span class="ch r"></span>
+      </div>
+      <div id="hitmarker" class="hidden">×</div>
+      <div id="damage-vignette"></div>
+
+      <div id="bottom-left">
+        <div class="stat">
+          <span class="stat-k">生命</span>
+          <span id="hp" class="stat-v">100</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">护甲</span>
+          <span id="armor" class="stat-v">0</span>
+        </div>
+        <div id="kit-flag" class="hidden">拆弹器</div>
+      </div>
+
+      <div id="bottom-right">
+        <div id="weapon-name">隼式手枪</div>
+        <div id="ammo-line"><span id="ammo-mag">12</span> <span class="ammo-sep">/</span> <span id="ammo-res">48</span></div>
+      </div>
+
+      <div id="money">$800</div>
+      <div id="banner" class="hidden"></div>
+      <div id="hint" class="hidden"></div>
+      <div id="objective" class="hidden"></div>
+      <div id="use-bar" class="hidden"><div id="use-fill"></div><span id="use-text"></span></div>
+    </div>
+
+    <div id="buy" class="overlay hidden">
+      <div class="panel buy-panel">
+        <h2>购买装备</h2>
+        <p class="sub">准备阶段可购买 · 按 B 或 Esc 关闭</p>
+        <div id="buy-money">$800</div>
+        <div class="buy-grid" id="buy-grid"></div>
+      </div>
+    </div>
+
+    <div id="pause" class="overlay hidden">
+      <div class="panel">
+        <h2>已暂停</h2>
+        <p>点击画面继续</p>
+        <button id="resume-btn" type="button">继续游戏</button>
+      </div>
+    </div>
+
+    <div id="menu" class="overlay">
+      <div class="panel menu-panel">
+        <p class="eyebrow">浏览器战术射击</p>
+        <h1>双点突袭</h1>
+        <p class="lead">守卫据点，阻止突袭者在 A / B 点安放爆能装置。第一人称，打开就能玩。</p>
+        <button id="start-btn" type="button">开始游戏</button>
+        <div class="controls">
+          <h2>控制说明</h2>
+          <ul>
+            <li><b>鼠标</b> 观察瞄准 · <b>左键</b> 射击 · <b>右键</b> 步枪开镜</li>
+            <li><b>W A S D</b> 移动 · <b>空格</b> 跳跃 · <b>Ctrl / C</b> 蹲下 · <b>Shift</b> 静步</li>
+            <li><b>1</b> 步枪 · <b>2</b> 手枪 · <b>3</b> 匕首 · 滚轮切换 · <b>R</b> 换弹</li>
+            <li><b>B</b> 购买菜单（准备阶段） · <b>E</b> 拆除爆能装置 · <b>Esc</b> 暂停</li>
+          </ul>
+        </div>
+        <p class="note">建议使用电脑浏览器。点击开始后会锁定鼠标。</p>
+      </div>
+    </div>
+
+  </body>
+</html>
